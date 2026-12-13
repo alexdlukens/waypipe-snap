@@ -7,8 +7,10 @@ description: |
   Waypipe proxies Wayland protocol applications, so that they can be used
   remotely over an SSH connection.
 
-  This is a third-party snap build of upstream waypipe
-  (https://gitlab.freedesktop.org/mstoeckl/waypipe/), not produced,
+  This is a third-party snap build of waypipe, built from a fork of
+  upstream (https://gitlab.freedesktop.org/mstoeckl/waypipe/) that adds
+  the embedded-streaming/Android work (https://github.com/alexdlukens/waypipe).
+  It is not produced,
   maintained, or endorsed by the upstream author(s). Packaging issues
   belong in this snap's repository; upstream bugs go to
   https://gitlab.freedesktop.org/mstoeckl/waypipe/-/issues.
@@ -52,8 +54,12 @@ apps:
 parts:
   waypipe:
     plugin: rust
-    source: https://gitlab.freedesktop.org/mstoeckl/waypipe
+    # Fork of upstream waypipe carrying the embedded-streaming/Android work;
+    # pinned to the tip of panelspace/perf-plan-shm-cache-2. The fork is based
+    # on waypipe 0.11.0 and is behind upstream 0.11.2.
+    source: https://github.com/alexdlukens/waypipe.git
     source-type: git
+    source-commit: b620a316542150046c8d4672d816529d85c5618f
     after: []
     build-snaps:
       - ffmpeg-2404-sdk

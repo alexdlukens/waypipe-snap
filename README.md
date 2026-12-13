@@ -9,6 +9,13 @@ A third-party Snap package of
 Wayland protocol applications so they can be used remotely over an SSH
 connection.
 
+This snap builds [@alexdlukens' fork](https://github.com/alexdlukens/waypipe)
+of waypipe (pinned in `snapcraft.yaml` to the tip of the fork's
+`panelspace/perf-plan-shm-cache-2` branch), which carries the
+embedded-streaming/Android work; upstream waypipe remains
+the origin of the code and the place to report upstream bugs. The fork is
+based on waypipe 0.11.0 and is behind upstream 0.11.2.
+
 **Not produced, maintained, or endorsed by the upstream waypipe
 author(s).** Packaging issues belong in this repository's issue tracker;
 upstream bugs go to the
@@ -16,8 +23,8 @@ upstream bugs go to the
 
 ## Install
 
-Classic-confinement snap, built from the upstream git tree
-(`snapcraft.yaml` sets the version as `<upstream version>+<git short hash>`):
+Classic-confinement snap, built from the fork's git tree
+(`snapcraft.yaml` sets the version as `<Cargo version>+<git short hash>`):
 
 ```sh
 sudo snap install ./waypipe_*.snap --dangerous --classic
@@ -31,7 +38,8 @@ Requires [snapcraft](https://snapcraft.io/docs/installing-snapcraft):
 snapcraft
 ```
 
-The build clones upstream waypipe from Git and enables the `video`, `dmabuf`,
+The build clones the fork (`https://github.com/alexdlukens/waypipe.git`) at the
+commit pinned in `snapcraft.yaml` and enables the `video`, `dmabuf`,
 `lz4`, `zstd`, and `gbmfallback` features. The `video` feature needs the
 `ffmpeg-2404-sdk` build snap and, at runtime, the `ffmpeg-2404` content
 provider snap (auto-installed via the declared plug).
